@@ -13,7 +13,13 @@ echo -e "\n${CYAN}  agentobserve — Regression Suite${NC}\n"
 _section "1. pytest"
 OUT=$("$PYTHON" -m pytest tests/ -q --tb=short 2>&1 || true)
 SUM=$(echo "$OUT" | grep -E "passed|failed" | tail -1)
-echo "$SUM" | grep -q "failed" && _fail "pytest: $SUM" || { echo "$SUM" | grep -q "passed" && _ok "pytest: $SUM" || _fail "no results"; }
+if echo "$SUM" | grep -q "failed"; then
+    _fail "pytest: $SUM"
+elif echo "$SUM" | grep -q "passed"; then
+    _ok "pytest: $SUM"
+else
+    _fail "pytest: no results"
+fi
 
 _section "2. Exports"
 RES=$("$PYTHON" -c "import sys; sys.path.insert(0,'src'); import agentobserve; missing=[x for x in agentobserve.__all__ if getattr(agentobserve,x,None) is None]; print('MISSING:'+','.join(missing)) if missing else print(f'OK:{len(agentobserve.__all__)} symbols')" 2>/dev/null)
