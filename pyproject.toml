@@ -1,5 +1,5 @@
 [project]
-name = "agentobserve"
+name = "agentobserve-py"
 version = "0.1.0"
 description = "Unified observability dashboard for the agent stack — metrics, audit, escalations, policy, health"
 readme = "README.md"
